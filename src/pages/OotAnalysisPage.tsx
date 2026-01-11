@@ -38,7 +38,9 @@ const OotAnalysisPage: React.FC = () => {
   const { reportId } = useParams<{ reportId: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const [activeTab, setActiveTab] = useState(0);
+  const searchParams = new URLSearchParams(location.search);
+  const initialTab = parseInt(searchParams.get('tab') || '0');
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [analysis, setAnalysis] = useState<OotAnalysisResponse | null>(null);
   const [oosAnalysis, setOosAnalysis] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
@@ -224,9 +226,9 @@ const OotAnalysisPage: React.FC = () => {
     );
   }
 
-  const ootCount = analysis.testResults.filter((t) => t.ootStatus === 'OOT').length;
-  const warningCount = analysis.testResults.filter((t) => t.ootStatus === 'OOT_WARNING').length;
-  const inTrendCount = analysis.testResults.filter((t) => t.ootStatus === 'IN_TREND').length;
+  const ootCount = analysis.testResults?.filter((t) => t.ootStatus === 'OOT').length || 0;
+  const warningCount = analysis.testResults?.filter((t) => t.ootStatus === 'OOT_WARNING').length || 0;
+  const inTrendCount = analysis.testResults?.filter((t) => t.ootStatus === 'IN_TREND').length || 0;
 
   return (
     <Box sx={{ p: 3 }}>
@@ -246,7 +248,35 @@ const OotAnalysisPage: React.FC = () => {
         </Tabs>
       </Box>
 
-      {activeTab === 0 && analysis && (
+      {activeTab === 0 && analysis && analysis.productNotConfigured && (
+        <Alert severity="warning" sx={{ mb: 3 }}>
+          <Typography variant="body1" fontWeight={600} gutterBottom>
+            {analysis.configurationMessage}
+          </Typography>
+          <Typography variant="body2" sx={{ mt: 2, mb: 2 }}>
+            To perform OOT analysis, you need to:
+          </Typography>
+          <ol style={{ margin: 0, paddingLeft: '20px' }}>
+            <li>Register the product "{analysis.productName}" in Admin → Product Registration</li>
+            <li>Configure OOT limits in Admin → Manage Products → Configure OOT/OOS</li>
+          </ol>
+          <Box sx={{ mt: 2, display: 'flex', gap: 2 }}>
+            <Button variant="contained" onClick={() => navigate('/register-product')}>
+              Register Product
+            </Button>
+            {analysis.productId && (
+              <Button variant="contained" color="secondary" onClick={() => navigate(`/products/${analysis.productId}/oot-configuration`)}>
+                Configure Limits
+              </Button>
+            )}
+            <Button variant="outlined" onClick={() => navigate('/manage-products')}>
+              Manage Products
+            </Button>
+          </Box>
+        </Alert>
+      )}
+
+      {activeTab === 0 && analysis && !analysis.productNotConfigured && (
       <>
       <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3, mb: 3 }}>
         <Box sx={{ flex: { xs: '1', md: '2' } }}>
@@ -447,6 +477,32 @@ const OotAnalysisPage: React.FC = () => {
             <Box display="flex" justifyContent="center" alignItems="center" minHeight="40vh">
               <CircularProgress />
             </Box>
+          ) : oosAnalysis && oosAnalysis.productNotConfigured ? (
+            <Alert severity="warning" sx={{ mb: 3 }}>
+              <Typography variant="body1" fontWeight={600} gutterBottom>
+                {oosAnalysis.configurationMessage}
+              </Typography>
+              <Typography variant="body2" sx={{ mt: 2, mb: 2 }}>
+                To perform OOS analysis, you need to:
+              </Typography>
+              <ol style={{ margin: 0, paddingLeft: '20px' }}>
+                <li>Register the product "{oosAnalysis.productName}" in Admin → Product Registration</li>
+                <li>Configure OOS specification limits in Admin → Manage Products → Configure OOT/OOS</li>
+              </ol>
+              <Box sx={{ mt: 2, display: 'flex', gap: 2 }}>
+                <Button variant="contained" onClick={() => navigate('/register-product')}>
+                  Register Product
+                </Button>
+                {oosAnalysis.productId && (
+                  <Button variant="contained" color="secondary" onClick={() => navigate(`/products/${oosAnalysis.productId}/oot-configuration`)}>
+                    Configure Limits
+                  </Button>
+                )}
+                <Button variant="outlined" onClick={() => navigate('/manage-products')}>
+                  Manage Products
+                </Button>
+              </Box>
+            </Alert>
           ) : oosAnalysis ? (
             <>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, mb: 3 }}>

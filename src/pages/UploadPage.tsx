@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Container,
   Paper,
@@ -43,6 +44,7 @@ const UploadPage: React.FC = () => {
   const [stabilityReports, setStabilityReports] = useState<any>(null);
   const [loadingReports, setLoadingReports] = useState(false);
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     loadCompanies();
@@ -156,32 +158,15 @@ const UploadPage: React.FC = () => {
       return;
     }
 
-    setSubmitting(true);
-    setMessage(null);
-
-    try {
-      await reportService.submitReport({
-        ...preview,
-        branchId: selectedBranch as number,
-        uploadedBy: user?.username || '',
-      });
-      setMessage({ type: 'success', text: 'Report submitted successfully!' });
-      setFile(null);
-      setPreview(null);
-      setSelectedCompany('');
-      setSelectedBranch('');
-      setBranches([]);
-
-      const fileInput = document.getElementById('pdf-upload') as HTMLInputElement;
-      if (fileInput) fileInput.value = '';
-    } catch (error: any) {
-      setMessage({
-        type: 'error',
-        text: error.response?.data || 'Error submitting report. Please try again.',
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    navigate('/upload/configure-oot', {
+      state: {
+        reportData: {
+          ...preview,
+          branchId: selectedBranch as number,
+          uploadedBy: user?.username || '',
+        }
+      }
+    });
   };
 
   const handleFieldChange = (field: string, value: string) => {
@@ -509,7 +494,7 @@ const UploadPage: React.FC = () => {
                   startIcon={submitting ? <CircularProgress size={20} /> : <Save size={20} />}
                   sx={{ flex: 1 }}
                 >
-                  {submitting ? 'Submitting...' : 'Submit Report'}
+                  Review & Configure OOT/OOS
                 </Button>
               </Box>
             </>

@@ -16,7 +16,7 @@ import {
   MenuItem,
 } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
-import { FileText, Image } from 'lucide-react';
+import { Download, FileText, Image, MoreVert } from 'lucide-react';
 import { TrendChartWithLimits } from '../components/TrendChartWithLimits';
 import { PercentChangeChart } from '../components/PercentChangeChart';
 import { OosParetoChart } from '../components/OosParetoChart';

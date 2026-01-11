@@ -26,6 +26,13 @@ import ProductBasedUploadPage from './pages/ProductBasedUploadPage';
 import ManualTestEntryPage from './pages/ManualTestEntryPage';
 import UserManagementPage from './pages/UserManagementPage';
 import ManageProductsPage from './pages/ManageProductsPage';
+import ProductOotConfigurationPage from './pages/ProductOotConfigurationPage';
+import BulkOotConfigurationPage from './pages/BulkOotConfigurationPage';
+import OotAnalysisPage from './pages/OotAnalysisPage';
+import OotGraphsPage from './pages/OotGraphsPage';
+import OotConfigurationStepPage from './pages/OotConfigurationStepPage';
+import ReportSubmitPage from './pages/ReportSubmitPage';
+
 const theme = createTheme({
   palette: {
     primary: {
@@ -61,6 +68,26 @@ function App() {
                 <ProtectedRoute>
                   <Layout>
                     <UploadPage />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/upload/configure-oot"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <OotConfigurationStepPage />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/upload/submit"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <ReportSubmitPage />
                   </Layout>
                 </ProtectedRoute>
               }
@@ -251,6 +278,46 @@ function App() {
                 <ProtectedRoute>
                   <Layout>
                     <ManageProductsPage />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/products/:productId/oot-configuration"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <BulkOotConfigurationPage />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/products/:productId/oot-configuration-old"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <ProductOotConfigurationPage />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/reports/:reportId/oot-analysis"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <OotAnalysisPage />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/oot-graphs/:productId/:batchNo"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <OotGraphsPage />
                   </Layout>
                 </ProtectedRoute>
               }

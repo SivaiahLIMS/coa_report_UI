@@ -329,7 +329,11 @@ export interface OotAnalysisResponse {
   storageCondition: string;
   schedulePeriod: string;
   previousSchedulePeriod: string | null;
+  testDate?: string;
   testResults: OotTestResult[];
+  productNotConfigured?: boolean;
+  configurationMessage?: string;
+  productId?: number;
 }
 
 export interface OotJustificationRequest {

@@ -35,7 +35,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     setAdminMenuAnchor(null);
   };
 
-  const canUpload = user?.role === 'ADMIN' || user?.role === 'BRANCH_ADMIN' || user?.role === 'MANAGER' || user?.role === 'QC' 
+  const canUpload = user?.role === 'ADMIN' || user?.role === 'BRANCH_ADMIN' || user?.role === 'MANAGER' || user?.role === 'QC' || user?.role === 'DATA_ENTRY';
   const canModify = user?.role === 'ADMIN' || user?.role === 'BRANCH_ADMIN' || user?.role === 'MANAGER' || user?.role === 'QA';
   const isAdmin = user?.role === 'ADMIN';
   const isQA = user?.role === 'QA';

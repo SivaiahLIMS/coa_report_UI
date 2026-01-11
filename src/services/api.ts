@@ -344,6 +344,43 @@ export const ootService = {
   submitOotJustifications: async (request: OotJustificationRequest): Promise<void> => {
     await api.post('/oot/justification', request);
   },
+
+  performOosAnalysis: async (reportId: number): Promise<any> => {
+    const response = await api.get(`/oot/oos/analysis/${reportId}`);
+    return response.data;
+  },
+
+  getOosPareto: async (productId: number, days: number = 30): Promise<any> => {
+    const response = await api.get(`/oot/oos/pareto/${productId}`, {
+      params: { days }
+    });
+    return response.data;
+  },
+
+  getOotGraphsData: async (productId: number, batchNo: string): Promise<any> => {
+    const response = await api.get(`/oot/graphs/${productId}/${batchNo}`);
+    return response.data;
+  },
+
+  getUniqueTestsByProduct: async (productId: number): Promise<OotConfiguration[]> => {
+    const response = await api.get(`/oot/tests/product/${productId}`);
+    return response.data;
+  },
+
+  saveBatchOotOverride: async (override: {
+    reportId: number;
+    testName: string;
+    ootLowerLimit: number | null;
+    ootUpperLimit: number | null;
+    percentageThreshold: number;
+  }): Promise<void> => {
+    await api.post('/oot/batch-override', override);
+  },
+
+  getProductOotConfigurations: async (productName: string): Promise<OotConfiguration[]> => {
+    const response = await api.get(`/oot/configuration/product-name/${productName}`);
+    return response.data;
+  },
 };
 
 export default api;
